@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.enums.ParameterIn;
 import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -51,7 +52,13 @@ public class RouterRest {
                             },
                             requestBody = @RequestBody(
                                     required = true,
-                                    content = @Content(schema = @Schema(implementation = TechnologyRequestDTO.class))
+                                    content = @Content(
+                                            schema = @Schema(implementation = TechnologyRequestDTO.class),
+                                            examples = @ExampleObject(
+                                                    name = "Registrar tecnología (solo ADMIN)",
+                                                    value = "{\"name\":\"Java\",\"description\":\"Lenguaje de programación orientado a objetos para desarrollo backend\"}"
+                                            )
+                                    )
                             ),
                             responses = {
                                     @ApiResponse(responseCode = "201", description = "Tecnología creada exitosamente",
@@ -101,7 +108,13 @@ public class RouterRest {
                             },
                             requestBody = @RequestBody(
                                     required = true,
-                                    content = @Content(schema = @Schema(implementation = AssociateTechnologiesRequestDTO.class))
+                                    content = @Content(
+                                            schema = @Schema(implementation = AssociateTechnologiesRequestDTO.class),
+                                            examples = @ExampleObject(
+                                                    name = "Asociar tecnologías a capacidad (solo ADMIN)",
+                                                    value = "{\"technologyIds\":[1,2,3]}"
+                                            )
+                                    )
                             ),
                             responses = {
                                     @ApiResponse(responseCode = "201", description = "Tecnologías asociadas exitosamente a la capacidad"),
