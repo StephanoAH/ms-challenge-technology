@@ -35,6 +35,7 @@ import static com.pragma.technology.infrastructure.entrypoints.util.Constants.CA
 import static com.pragma.technology.infrastructure.entrypoints.util.Constants.TECHNOLOGIES_PATH;
 import static com.pragma.technology.infrastructure.entrypoints.util.Constants.X_MESSAGE_ID;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyIterable;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -230,7 +231,7 @@ class TechnologyEndToEndTest {
                         new TechnologyEntity(2L, "Spring", "Framework"),
                         new TechnologyEntity(3L, "MySQL", "Database")
                 ));
-        when(capabilityTechnologyRepository.saveAll(any(Iterable.class)))
+        when(capabilityTechnologyRepository.saveAll(anyIterable()))
                 .thenReturn(Flux.just(
                         new CapabilityTechnologyEntity(1L, 1L, 10L),
                         new CapabilityTechnologyEntity(2L, 2L, 10L),
