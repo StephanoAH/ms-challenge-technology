@@ -33,7 +33,7 @@ class TechnologyUseCaseTest {
     }
 
     @Test
-    @DisplayName("Should register technology successfully when data is valid and unique")
+    @DisplayName("Registra la tecnología exitosamente cuando los datos son válidos y únicos")
     void shouldRegisterTechnologySuccessfully() {
         Technology input = new Technology(null, "  Java  ", "  Lenguaje orientado a objetos  ");
         Technology expected = new Technology(1L, "Java", "Lenguaje orientado a objetos");
@@ -51,7 +51,7 @@ class TechnologyUseCaseTest {
     }
 
     @Test
-    @DisplayName("Should succeed at exact max lengths (name=50, description=90)")
+    @DisplayName("Permite registrar la tecnología en el límite máximo de longitud (nombre=50, descripción=90)")
     void shouldRegisterTechnologyAtBoundaryLengths() {
         String name50 = "a".repeat(50);
         String desc90 = "b".repeat(90);
@@ -67,7 +67,7 @@ class TechnologyUseCaseTest {
     }
 
     @Test
-    @DisplayName("Should fail with TECHNOLOGY_ALREADY_EXISTS when technology name is duplicated")
+    @DisplayName("Falla con TECHNOLOGY_ALREADY_EXISTS cuando el nombre de la tecnología está duplicado")
     void shouldFailWhenTechnologyAlreadyExists() {
         Technology input = new Technology(null, "Java", "Backend language");
 
@@ -85,7 +85,7 @@ class TechnologyUseCaseTest {
     }
 
     @Test
-    @DisplayName("Should fail when technology payload is null")
+    @DisplayName("Falla cuando el objeto de tecnología es nulo")
     void shouldFailWhenTechnologyIsNull() {
         StepVerifier.create(technologyUseCase.registerTechnology(null, "msg-4"))
                 .expectErrorSatisfies(error -> {
@@ -97,7 +97,7 @@ class TechnologyUseCaseTest {
     }
 
     @Test
-    @DisplayName("Should fail when name is null or blank")
+    @DisplayName("Falla cuando el nombre es nulo o está en blanco")
     void shouldFailWhenNameIsMissing() {
         Technology blankName = new Technology(null, "   ", "Valid description");
 
@@ -113,7 +113,7 @@ class TechnologyUseCaseTest {
     }
 
     @Test
-    @DisplayName("Should fail when name exceeds 50 characters")
+    @DisplayName("Falla cuando el nombre supera los 50 caracteres")
     void shouldFailWhenNameExceedsMaxLength() {
         Technology longName = new Technology(null, "a".repeat(51), "Valid description");
 
@@ -129,7 +129,7 @@ class TechnologyUseCaseTest {
     }
 
     @Test
-    @DisplayName("Should fail when description is null or blank")
+    @DisplayName("Falla cuando la descripción es nula o está en blanco")
     void shouldFailWhenDescriptionIsMissing() {
         Technology blankDescription = new Technology(null, "Java", "   ");
 
@@ -145,7 +145,7 @@ class TechnologyUseCaseTest {
     }
 
     @Test
-    @DisplayName("Should fail when description exceeds 90 characters")
+    @DisplayName("Falla cuando la descripción supera los 90 caracteres")
     void shouldFailWhenDescriptionExceedsMaxLength() {
         Technology longDescription = new Technology(null, "Java", "b".repeat(91));
 

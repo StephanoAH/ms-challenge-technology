@@ -127,7 +127,7 @@ public class TechnologyHandlerImpl {
             List<Long> ids = rawValues.stream()
                     .flatMap(value -> Arrays.stream(value.split(",")))
                     .map(String::trim)
-                    .filter(s -> !s.isEmpty())
+                    .filter(token -> !token.isEmpty())
                     .map(Long::parseLong)
                     .toList();
             return Mono.just(ids);

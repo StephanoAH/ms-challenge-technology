@@ -46,7 +46,7 @@ class TechnologyHandlerImplTest {
     }
 
     @Test
-    @DisplayName("POST /api/v1/technologies returns 201 Created when payload is valid")
+    @DisplayName("POST /api/v1/technologies retorna 201 Created cuando el payload es válido")
     void shouldReturn201WhenTechnologyCreated() {
         TechnologyRequestDTO request = new TechnologyRequestDTO("Java", "Lenguaje backend");
         Technology domain = new Technology(null, "Java", "Lenguaje backend");
@@ -74,7 +74,7 @@ class TechnologyHandlerImplTest {
     }
 
     @Test
-    @DisplayName("POST /api/v1/technologies returns 409 Conflict when technology name already exists")
+    @DisplayName("POST /api/v1/technologies retorna 409 Conflict cuando el nombre de la tecnología ya existe")
     void shouldReturn409WhenTechnologyAlreadyExists() {
         TechnologyRequestDTO request = new TechnologyRequestDTO("Java", "Lenguaje backend");
         Technology domain = new Technology(null, "Java", "Lenguaje backend");
@@ -96,7 +96,7 @@ class TechnologyHandlerImplTest {
     }
 
     @Test
-    @DisplayName("POST /api/v1/technologies returns 400 Bad Request on validation error")
+    @DisplayName("POST /api/v1/technologies retorna 400 Bad Request ante un error de validación")
     void shouldReturn400OnValidationError() {
         TechnologyRequestDTO request = new TechnologyRequestDTO("Java", "");
         Technology domain = new Technology(null, "Java", "");
@@ -118,7 +118,7 @@ class TechnologyHandlerImplTest {
     }
 
     @Test
-    @DisplayName("POST /api/v1/technologies returns 500 Internal Server Error on TechnicalException")
+    @DisplayName("POST /api/v1/technologies retorna 500 Internal Server Error ante TechnicalException")
     void shouldReturn500OnTechnicalException() {
         TechnologyRequestDTO request = new TechnologyRequestDTO("Java", "Lenguaje backend");
         Technology domain = new Technology(null, "Java", "Lenguaje backend");

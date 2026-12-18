@@ -41,7 +41,7 @@ class TechnologyPersistenceAdapterTest {
     }
 
     @Test
-    @DisplayName("Should save technology and return mapped domain model")
+    @DisplayName("Guarda la tecnología y retorna el modelo de dominio mapeado")
     void shouldSaveTechnology() {
         Technology domain = new Technology(null, "Java", "Backend language");
         TechnologyEntity entityToSave = new TechnologyEntity(null, "Java", "Backend language");
@@ -58,7 +58,7 @@ class TechnologyPersistenceAdapterTest {
     }
 
     @Test
-    @DisplayName("Should map DataIntegrityViolationException to BusinessException(TECHNOLOGY_ALREADY_EXISTS)")
+    @DisplayName("Mapea DataIntegrityViolationException a BusinessException(TECHNOLOGY_ALREADY_EXISTS)")
     void shouldMapDuplicateConstraintToBusinessException() {
         Technology domain = new Technology(null, "Java", "Backend language");
         TechnologyEntity entityToSave = new TechnologyEntity(null, "Java", "Backend language");
@@ -77,7 +77,7 @@ class TechnologyPersistenceAdapterTest {
     }
 
     @Test
-    @DisplayName("Should map unexpected persistence failure to TechnicalException")
+    @DisplayName("Mapea un error inesperado de persistencia a TechnicalException")
     void shouldMapUnexpectedErrorToTechnicalException() {
         Technology domain = new Technology(null, "Java", "Backend language");
         TechnologyEntity entityToSave = new TechnologyEntity(null, "Java", "Backend language");
@@ -96,7 +96,7 @@ class TechnologyPersistenceAdapterTest {
     }
 
     @Test
-    @DisplayName("Should return true when technology exists by name")
+    @DisplayName("Retorna true cuando la tecnología existe por nombre")
     void shouldReturnTrueWhenExistsByName() {
         when(technologyRepository.findByName("Java"))
                 .thenReturn(Mono.just(new TechnologyEntity(1L, "Java", "Backend")));
@@ -107,7 +107,7 @@ class TechnologyPersistenceAdapterTest {
     }
 
     @Test
-    @DisplayName("Should return false when technology does not exist by name")
+    @DisplayName("Retorna false cuando la tecnología no existe por nombre")
     void shouldReturnFalseWhenNotExistsByName() {
         when(technologyRepository.findByName("Rust")).thenReturn(Mono.empty());
 
