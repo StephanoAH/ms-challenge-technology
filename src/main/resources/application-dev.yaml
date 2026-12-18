@@ -1,0 +1,10 @@
+# Development profile: enables automatic Flyway DDL migrations on startup
+# using DBA credentials while runtime R2DBC stays on least-privilege `svc_technology`.
+spring:
+  flyway:
+    enabled: true
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:db_technology}?useSSL=false&allowPublicKeyRetrieval=true
+    user: ${FLYWAY_DB_USERNAME:dba_admin}
+    password: ${FLYWAY_DB_PASSWORD:dba_secret}
+    locations: classpath:db/migration
+    baseline-on-migrate: true
