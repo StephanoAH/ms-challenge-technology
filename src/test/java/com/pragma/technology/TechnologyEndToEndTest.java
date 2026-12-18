@@ -35,6 +35,8 @@ import static com.pragma.technology.infrastructure.entrypoints.util.Constants.CA
 import static com.pragma.technology.infrastructure.entrypoints.util.Constants.TECHNOLOGIES_PATH;
 import static com.pragma.technology.infrastructure.entrypoints.util.Constants.X_MESSAGE_ID;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
@@ -272,5 +274,30 @@ class TechnologyEndToEndTest {
                 .jsonPath("$.data[0].technologies.length()").isEqualTo(2)
                 .jsonPath("$.data[1].capabilityId").isEqualTo(20)
                 .jsonPath("$.data[1].technologies[0].name").isEqualTo("Angular");
+    }
+
+    @Test
+    @DisplayName("Soporte HU 6 - Elimina tecnología huérfana y conserva tecnología referenciada por otra capacidad")
+    void shouldDeleteOnlyOrphanTechnologiesOnCapabilityRemoval() {
+        when(capabilityTechnologyRepository.findByIdCapability(10L))
+                .thenReturn(Flux.just(
+                        new CapabilityTechnologyEntity(1L, 1L, 10L),
+                        new CapabilityTechnologyEntity(2L, 2L, 10L)
+                ));
+        when(capabilityTechnologyRepository.deleteByIdCapability(10L)).thenReturn(Mono.empty());
+        when(capabilityTechnologyRepository.countByIdTechnology(1L)).thenReturn(Mono.just(0L));
+        when(capabilityTechnologyRepository.countByIdTechnology(2L)).thenReturn(Mono.just(1L));
+        when(technologyRepository.deleteById(1L)).thenReturn(Mono.empty());
+
+        webTestClient.delete()
+                .uri("/api/v1/technologies/capabilities/10")
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody()
+                .jsonPath("$.code").isEqualTo("200")
+                .jsonPath("$.message").isEqualTo("Asociaciones y tecnologías sin referencias eliminadas exitosamente");
+
+        verify(technologyRepository).deleteById(1L);
+        verify(technologyRepository, never()).deleteById(2L);
     }
 }

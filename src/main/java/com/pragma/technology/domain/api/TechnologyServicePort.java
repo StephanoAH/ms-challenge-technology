@@ -14,4 +14,5 @@ public interface TechnologyServicePort {
     Mono<Void> associateTechnologiesToCapability(Long capabilityId, List<Long> technologyIds, String messageId);
     Flux<TechnologySummary> getTechnologiesByCapabilityId(Long capabilityId);
     Flux<CapabilityTechnologies> getTechnologiesByCapabilityIds(List<Long> capabilityIds);
+    Mono<Void> deleteTechnologiesByCapabilityId(Long capabilityId, String messageId);
 }

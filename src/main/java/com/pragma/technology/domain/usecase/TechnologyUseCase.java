@@ -80,6 +80,14 @@ public class TechnologyUseCase implements TechnologyServicePort {
         return technologyPersistencePort.findByCapabilityIds(capabilityIds);
     }
 
+    @Override
+    public Mono<Void> deleteTechnologiesByCapabilityId(Long capabilityId, String messageId) {
+        if (capabilityId == null || capabilityId <= 0) {
+            return Mono.error(new BusinessException(TechnicalMessage.INVALID_CAPABILITY_ID));
+        }
+        return technologyPersistencePort.deleteByCapabilityIdAndOrphanTechnologies(capabilityId);
+    }
+
     private Mono<Technology> validateTechnology(Technology technology) {
         if (technology == null) {
             return Mono.error(new BusinessException(TechnicalMessage.INVALID_REQUEST));

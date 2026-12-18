@@ -103,6 +103,16 @@ public class TechnologyHandlerImpl {
                 .transform(mono -> handleErrors(mono, messageId));
     }
 
+    public Mono<ServerResponse> deleteTechnologiesByCapabilityId(ServerRequest request) {
+        String messageId = resolveMessageId(request);
+        return parsePathLong(request, "capabilityId", TechnicalMessage.INVALID_CAPABILITY_ID)
+                .flatMap(capId -> technologyServicePort.deleteTechnologiesByCapabilityId(capId, messageId))
+                .then(Mono.defer(() -> buildSuccessResponse(HttpStatus.OK, messageId,
+                        TechnicalMessage.CAPABILITY_TECHNOLOGIES_DELETED, null)))
+                .contextWrite(Context.of(X_MESSAGE_ID, messageId))
+                .transform(mono -> handleErrors(mono, messageId));
+    }
+
     private Mono<Long> parsePathLong(ServerRequest request, String name, TechnicalMessage errorMessage) {
         try {
             return Mono.just(Long.parseLong(request.pathVariable(name)));
