@@ -24,6 +24,7 @@ import static com.pragma.technology.infrastructure.entrypoints.util.Constants.CA
 import static com.pragma.technology.infrastructure.entrypoints.util.Constants.CAPABILITY_TECHNOLOGIES_PATH;
 import static com.pragma.technology.infrastructure.entrypoints.util.Constants.TECHNOLOGIES_PATH;
 import static com.pragma.technology.infrastructure.entrypoints.util.Constants.X_MESSAGE_ID;
+import static org.springframework.web.reactive.function.server.RequestPredicates.DELETE;
 import static org.springframework.web.reactive.function.server.RequestPredicates.GET;
 import static org.springframework.web.reactive.function.server.RequestPredicates.POST;
 import static org.springframework.web.reactive.function.server.RouterFunctions.route;
@@ -144,6 +145,24 @@ public class RouterRest {
                                     @ApiResponse(responseCode = "200", description = "Tecnologías consultadas exitosamente")
                             }
                     )
+            ),
+            @RouterOperation(
+                    path = CAPABILITY_TECHNOLOGIES_PATH,
+                    produces = {MediaType.APPLICATION_JSON_VALUE},
+                    method = RequestMethod.DELETE,
+                    beanClass = TechnologyHandlerImpl.class,
+                    beanMethod = "deleteTechnologiesByCapabilityId",
+                    operation = @Operation(
+                            operationId = "deleteTechnologiesByCapabilityId",
+                            summary = "Desasociar y eliminar tecnologías huérfanas de una capacidad (soporte HU 6)",
+                            tags = {"Tecnologías por Capacidad"},
+                            parameters = {
+                                    @Parameter(in = ParameterIn.PATH, name = "capabilityId", required = true, description = "ID de la capacidad")
+                            },
+                            responses = {
+                                    @ApiResponse(responseCode = "200", description = "Asociaciones y tecnologías sin referencias eliminadas exitosamente")
+                            }
+                    )
             )
     })
     public RouterFunction<ServerResponse> routerFunction(TechnologyHandlerImpl technologyHandler) {
@@ -151,6 +170,7 @@ public class RouterRest {
                 .andRoute(GET(TECHNOLOGIES_PATH), technologyHandler::getTechnologies)
                 .andRoute(POST(CAPABILITY_TECHNOLOGIES_PATH), technologyHandler::associateTechnologiesToCapability)
                 .andRoute(GET(CAPABILITY_TECHNOLOGIES_PATH), technologyHandler::getTechnologiesByCapabilityId)
-                .andRoute(GET(CAPABILITY_TECHNOLOGIES_BATCH_PATH), technologyHandler::getTechnologiesByCapabilityIds);
+                .andRoute(GET(CAPABILITY_TECHNOLOGIES_BATCH_PATH), technologyHandler::getTechnologiesByCapabilityIds)
+                .andRoute(DELETE(CAPABILITY_TECHNOLOGIES_PATH), technologyHandler::deleteTechnologiesByCapabilityId);
     }
 }

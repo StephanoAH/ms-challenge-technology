@@ -14,6 +14,7 @@ import com.pragma.technology.infrastructure.adapters.persistenceadapter.reposito
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.transaction.annotation.Transactional;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
@@ -135,6 +136,22 @@ public class TechnologyPersistenceAdapter implements TechnologyPersistencePort {
                                         ));
                             });
                 })
+                .onErrorMap(ex -> new TechnicalException(ex, TechnicalMessage.INTERNAL_ERROR_IN_ADAPTERS));
+    }
+
+    @Override
+    @Transactional
+    public Mono<Void> deleteByCapabilityIdAndOrphanTechnologies(Long capabilityId) {
+        return capabilityTechnologyRepository.findByIdCapability(capabilityId)
+                .map(CapabilityTechnologyEntity::getIdTechnology)
+                .distinct()
+                .collectList()
+                .flatMap(linkedTechIds -> capabilityTechnologyRepository.deleteByIdCapability(capabilityId)
+                        .thenMany(Flux.fromIterable(linkedTechIds))
+                        .concatMap(techId -> capabilityTechnologyRepository.countByIdTechnology(techId)
+                                .filter(count -> count == 0)
+                                .flatMap(zero -> technologyRepository.deleteById(techId)))
+                        .then())
                 .onErrorMap(ex -> new TechnicalException(ex, TechnicalMessage.INTERNAL_ERROR_IN_ADAPTERS));
     }
 }

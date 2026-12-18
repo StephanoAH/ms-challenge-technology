@@ -14,6 +14,7 @@ public enum TechnicalMessage {
     TECHNOLOGY_CREATED("201", "Tecnología creada exitosamente", ""),
     TECHNOLOGIES_FOUND("200", "Tecnologías consultadas exitosamente", ""),
     CAPABILITY_TECHNOLOGIES_ASSOCIATED("201", "Tecnologías asociadas exitosamente a la capacidad", ""),
+    CAPABILITY_TECHNOLOGIES_DELETED("200", "Asociaciones y tecnologías sin referencias eliminadas exitosamente", ""),
     TECHNOLOGY_ALREADY_EXISTS("409", "El nombre de la tecnología ya se encuentra registrado", "name"),
     TECHNOLOGY_NAME_REQUIRED("400", "El nombre de la tecnología es obligatorio", "name"),
     TECHNOLOGY_NAME_MAX_LENGTH("400", "El nombre de la tecnología no puede superar los 50 caracteres", "name"),

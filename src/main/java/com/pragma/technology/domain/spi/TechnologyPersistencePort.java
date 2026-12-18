@@ -15,4 +15,5 @@ public interface TechnologyPersistencePort {
     Mono<Void> saveCapabilityTechnologies(Long capabilityId, List<Long> technologyIds);
     Flux<Technology> findByCapabilityId(Long capabilityId);
     Flux<CapabilityTechnologies> findByCapabilityIds(List<Long> capabilityIds);
+    Mono<Void> deleteByCapabilityIdAndOrphanTechnologies(Long capabilityId);
 }
